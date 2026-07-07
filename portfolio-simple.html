@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nouman Abuzar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F4F7F5;
+    --card: #FFFFFF;
+    --teal: #16594A;
+    --teal-soft: #E4EFEA;
+    --coral: #E4643A;
+    --ink: #1B2321;
+    --muted: #6B756F;
+    --line: #E1E7E3;
+    --sans: 'Manrope', -apple-system, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+  }
+
+  .wrap{ max-width: 760px; margin:0 auto; padding: 0 24px; }
+
+  /* NAV */
+  nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding: 28px 0;
+  }
+  .logo{
+    font-weight:800;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+  .logo span{ color: var(--coral); }
+  .nav-links{
+    display:flex;
+    gap: 24px;
+    list-style:none;
+  }
+  .nav-links a{
+    text-decoration:none;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover{ color: var(--teal); }
+
+  /* HERO */
+  .hero{
+    padding: 56px 0 60px;
+  }
+  .hero-tag{
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 22px;
+  }
+  .hero-tag .dot{
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--coral);
+  }
+  h1{
+    font-size: clamp(36px, 6vw, 52px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  h1 .accent{ color: var(--teal); }
+  .hero-desc{
+    margin-top: 20px;
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 52ch;
+  }
+  .hero-actions{
+    display:flex;
+    gap: 14px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14.5px;
+    text-decoration:none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary{
+    background: var(--teal);
+    color: #fff;
+  }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 8px 20px rgba(22,89,74,0.25); }
+  .btn-ghost{
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--line);
+  }
+  .btn-ghost:hover{ border-color: var(--teal); color: var(--teal); }
+
+  /* SECTION HEADS */
+  .section{ padding: 52px 0; border-top: 1px solid var(--line); }
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--coral);
+    margin-bottom: 10px;
+  }
+  .section-title{
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-bottom: 30px;
+  }
+
+  /* EXPERIENCE CARDS */
+  .exp-card{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 26px;
+    margin-bottom: 16px;
+  }
+  .exp-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .exp-role{ font-size: 18px; font-weight: 700; }
+  .exp-org{ color: var(--teal); font-weight: 600; font-size: 14.5px; margin-top: 2px; }
+  .exp-time{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--bg);
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .exp-desc{
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .highlight-box{
+    margin-top: 6px;
+    background: var(--teal-soft);
+    border-radius: 14px;
+    padding: 20px 22px;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .highlight-box b{ color: var(--teal); }
+
+  /* SKILLS CHIPS */
+  .chip-row{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .chip{
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 9px 16px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* EDUCATION */
+  .edu-item{
+    display:flex;
+    gap: 18px;
+    padding: 16px 0;
+  }
+  .edu-item + .edu-item{ border-top: 1px solid var(--line); }
+  .edu-dot-col{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding-top: 5px;
+  }
+  .edu-dot{
+    width: 10px; height: 10px;
+    border-radius:50%;
+    background: var(--coral);
+    flex-shrink:0;
+  }
+  .edu-line{
+    width: 1.5px;
+    flex:1;
+    background: var(--line);
+    margin-top: 4px;
+  }
+  .edu-item:last-child .edu-line{ display:none; }
+  .edu-school{ font-weight: 700; font-size: 16px; }
+  .edu-degree{ font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .edu-date{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* CONTACT */
+  .contact-card{
+    background: var(--teal);
+    border-radius: 20px;
+    padding: 40px 34px;
+    text-align:center;
+    color: #fff;
+  }
+  .contact-card h2{
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .contact-card p{
+    color: rgba(255,255,255,0.8);
+    font-size: 15px;
+    margin-bottom: 24px;
+  }
+  .contact-links{
+    display:flex;
+    justify-content:center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .contact-links a{
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    text-decoration:none;
+    padding: 10px 20px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: background 0.2s;
+  }
+  .contact-links a:hover{ background: rgba(255,255,255,0.22); }
+
+  footer{
+    text-align:center;
+    padding: 30px 0 50px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 560px){
+    .nav-links{ display:none; }
+    .exp-top{ flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav>
+    <div class="logo">Nouman<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-tag"><span class="dot"></span>Available for freelance &amp; consulting</div>
+    <h1>Nouman Abuzar —<br><span class="accent">Academic publishing</span> &amp; operations specialist</h1>
+    <p class="hero-desc">I help journals and teams run smoothly — from Open Journal Systems (OJS) setup and custom theming to day-to-day project coordination and team supervision.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mailto:nomicoding@gmail.com">Get in touch</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/noumanabuzar-a493a8397" target="_blank" rel="noopener">View LinkedIn</a>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="eyebrow">Career</div>
+    <div class="section-title">Experience</div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">Supervisor</div>
+          <div class="exp-org">Indus Education and Research Network</div>
+        </div>
+        <div class="exp-time">May 2025 — Present</div>
+      </div>
+      <div class="exp-desc">Oversee team operations, coordinate projects, and keep workflow execution running smoothly — dividing work and managing my team day to day.</div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">Senior Manager</div>
+          <div class="exp-org">Hosta Journal Pvt. Ltd.</div>
+        </div>
+        <div class="exp-time">Prior role</div>
+      </div>
+      <div class="exp-desc">Built hands-on expertise in operational management, research support, and academic publishing — including OJS hosting, custom journal theming, and technical troubleshooting.</div>
+      <div class="highlight-box"><b>Services offered:</b> OJS setup &amp; hosting, custom CSS theming, technical troubleshooting, Call for Papers drafting, and publishing workflow coordination.</div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="eyebrow">Toolkit</div>
+    <div class="section-title">Skills &amp; Expertise</div>
+    <div class="chip-row">
+      <div class="chip">Team Management &amp; Leadership</div>
+      <div class="chip">Project Coordination</div>
+      <div class="chip">Academic Publishing (OJS)</div>
+      <div class="chip">Microsoft Office &amp; Excel</div>
+      <div class="chip">Administrative Operations</div>
+      <div class="chip">Process Improvement</div>
+      <div class="chip">Advertising &amp; Video Editing</div>
+      <div class="chip">Communication &amp; Collaboration</div>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <div class="eyebrow">Background</div>
+    <div class="section-title">Education</div>
+
+    <div class="edu-item">
+      <div class="edu-dot-col"><div class="edu-dot"></div><div class="edu-line"></div></div>
+      <div>
+        <div class="edu-school">University of the Punjab, Lahore</div>
+        <div class="edu-degree">BA, Computer and Information Sciences and Support Services</div>
+        <div class="edu-date">Oct 2022 — Oct 2025</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-dot-col"><div class="edu-dot"></div><div class="edu-line"></div></div>
+      <div>
+        <div class="edu-school">Government Graduate College Pattoki</div>
+        <div class="edu-degree">ICS, Computer Science</div>
+        <div class="edu-date">Mar 2023 — Jul 2024</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-dot-col"><div class="edu-dot"></div></div>
+      <div>
+        <div class="edu-school">Muslim Model High School Pattoki</div>
+        <div class="edu-degree">Matriculation</div>
+        <div class="edu-date">Jan 2021 — Jun 2022</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="contact-card">
+      <h2>Let's work together</h2>
+      <p>Open to freelance projects, consulting, and long-term collaboration.</p>
+      <div class="contact-links">
+        <a href="mailto:nomicoding@gmail.com">nomicoding@gmail.com</a>
+        <a href="https://www.linkedin.com/in/noumanabuzar-a493a8397" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#">Pattoki, Punjab, Pakistan</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Nouman Abuzar. Built with care.</footer>
+
+</div>
+
+</body>
+</html>
